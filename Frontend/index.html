@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Voice Resume AI</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="layout">
+      <!-- Left Panel: Resume Snapshot -->
+      <aside class="sidebar" id="sidebar">
+        <div class="avatar" id="avatarInitials">AJ</div>
+        <h1 id="resumeName">Loading...</h1>
+        <p id="resumeTitle" class="subtitle"></p>
+        <div class="divider"></div>
+        <div class="section-label">Skills</div>
+        <div id="skillTags" class="tags"></div>
+        <div class="section-label">Projects</div>
+        <ul id="projectList" class="project-list"></ul>
+        <div class="section-label">Achievements</div>
+        <ul id="achievementList" class="small-list"></ul>
+      </aside>
+
+      <!-- Right Panel: Voice Chat -->
+      <main class="chat-panel">
+        <div class="chat-header">
+          <span class="live-dot"></span>
+          <span id="statusText">Ready to talk</span>
+        </div>
+
+        <div class="chat-messages" id="chatMessages">
+          <div class="message ai">
+            <div class="bubble">
+              Hi! I'm Pavithran's AI assistant. Ask me anything about his experience, skills, or
+              projects. Click the mic to speak or type below!
+            </div>
+          </div>
+        </div>
+
+        <!-- Mic Button -->
+        <div class="mic-area">
+          <button class="mic-btn" id="micBtn" aria-label="Start recording">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+              <line x1="12" y1="19" x2="12" y2="23" />
+              <line x1="8" y1="23" x2="16" y2="23" />
+            </svg>
+          </button>
+          <p class="mic-hint" id="micHint">Click to speak</p>
+        </div>
+
+        <!-- Text Input fallback -->
+        <div class="text-input-area">
+          <input
+            type="text"
+            id="textInput"
+            placeholder="Or type your question here..."
+            autocomplete="off"
+          />
+          <button id="sendBtn">Send</button>
+        </div>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
