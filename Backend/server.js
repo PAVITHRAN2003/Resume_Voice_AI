@@ -8,6 +8,7 @@ app.use(cors());
 app.use(express.json());
 
 const client = new Groq({apiKey: process.env.GROQ_API_KEY,});
+const CHAT_MODEL = process.env.GROQ_MODEL || "llama-3.1-8b-instant";
 
 function buildSystemPrompt() {
   const r = RESUME;
@@ -61,7 +62,7 @@ app.post("/api/chat", async (req, res) => {
     try {
   
       const completion = await client.chat.completions.create({
-        model: "llama-3.3-70b-versatile",
+        model: CHAT_MODEL,
   
         messages: [
           {
@@ -86,6 +87,13 @@ app.post("/api/chat", async (req, res) => {
     } catch (err) {
   
       console.error(err);
+
+      const errorCode = err?.error?.error?.code;
+      if (errorCode === "model_not_found") {
+        return res.status(500).json({
+          error: `Groq model not available: ${CHAT_MODEL}. Update GROQ_MODEL in Backend/.env to a model available for your key.`,
+        });
+      }
   
       res.status(500).json({
         error: "Groq request failed",
@@ -99,4 +107,7 @@ app.get("/api/resume", (req, res) => {
 });
 
 const PORT = process.env.PORT || 3001;
-app.listen(PORT, () => console.log(`Server running on http://localhost:${PORT}`));
+app.listen(PORT, () => {
+  console.log(`Server running on http://localhost:${PORT}`);
+  console.log(`Using Groq model: ${CHAT_MODEL}`);
+});
